@@ -11,7 +11,10 @@
   ];
 
   homebrew = {
-    taps = [ "schpet/tap" ];
+    taps = [
+      "hashicorp/tap"
+      "schpet/tap"
+    ];
 
     brews = [
       "circleci"
@@ -33,7 +36,7 @@
       "protobuf"
       "python@3.12"
       "stern"
-      "terraform"
+      "hashicorp/tap/terraform"
       "terragrunt"
     ];
 
