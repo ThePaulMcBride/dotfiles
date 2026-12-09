@@ -10,6 +10,7 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.nix-ld.enable = true;
+  home-manager.users.${user.name}.imports = [ ../../modules/home/guitar-amps.nix ];
 
   dotfiles.desktop.session = "plasma";
 
