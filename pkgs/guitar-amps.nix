@@ -62,10 +62,10 @@ in
   };
   openrig = binaryApp rec {
     pname = "openrig";
-    version = "0.29.0";
+    version = "0.30.0";
     title = "OpenRig";
     url = "https://github.com/Siryu6/OpenRig/releases/download/v${version}/openrig-${version}-linux-x86_64.tar.gz";
-    hash = "sha256-cQMdhSojFZMwtaheCwe48m+1kTkHgk6u/8vne2bZN4o=";
+    hash = "sha256-YpP+cRJw7j5ynf8S4lYkfb2U8iNKTNE4yc8aju6Tz7o=";
     binary = "pedalboard";
     # Request a JACK buffer for OpenRig without forcing the system clock.
     wrapperArgs = [ "--set-default" "PIPEWIRE_LATENCY" "256/48000" ];
