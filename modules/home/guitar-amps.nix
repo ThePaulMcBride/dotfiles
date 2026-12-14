@@ -23,6 +23,7 @@ in
       vst3 = "TONE3000";
     }
     // {
+      ".lv2/calf.lv2".source = "${pkgs.calf}/lib/lv2/calf.lv2";
       ".lv2/gxts9.lv2".source = "${pkgs.guitarix}/lib/lv2/gxts9.lv2";
       ".lv2/mod-caps-Noisegate.lv2".source = "${caps}/lib/lv2/mod-caps-Noisegate.lv2";
       ".lv2/mod-caps-Plate.lv2".source = "${caps}/lib/lv2/mod-caps-Plate.lv2";
