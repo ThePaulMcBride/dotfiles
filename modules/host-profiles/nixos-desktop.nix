@@ -1,3 +1,4 @@
+{ home-manager, user, ... }:
 {
   imports = [
     ../nixos-hardware.nix
@@ -11,6 +12,10 @@
     ../gc.nix
     ../openrgb.nix
     ../docker.nix
+    home-manager.nixosModules.home-manager
     ../home-manager.nix
   ];
+
+  home-manager.backupFileExtension = "bak";
+  home-manager.users.${user.name}.imports = [ ../home/platform-linux.nix ];
 }
