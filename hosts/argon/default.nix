@@ -12,7 +12,7 @@
   programs.nix-ld.enable = true;
   home-manager.users.${user.name}.imports = [ ../../modules/home/guitar-amps.nix ];
 
-  dotfiles.desktop.session = "plasma";
+  services.displayManager.defaultSession = "plasma";
 
   networking.hostName = "argon"; # Define your hostname.
   networking.interfaces.eno1.wakeOnLan.enable = true;

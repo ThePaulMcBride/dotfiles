@@ -95,26 +95,6 @@
         "type": "github"
       }
     },
-    "nix-ld": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797237927,
-        "narHash": "sha256-UtectUDaizwIFNZq77PYHZrkPmlfYgx5amS2BvhZcP0=",
-        "owner": "nix-community",
-        "repo": "nix-ld",
-        "rev": "9d52ff53187f28e71a5bd70fc14d54a5023dd23c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nix-ld",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797256537,
@@ -137,7 +117,6 @@
         "darwin": "darwin",
         "home-manager": "home-manager",
         "homebrew": "homebrew",
-        "nix-ld": "nix-ld",
         "nixpkgs": "nixpkgs"
       }
     }

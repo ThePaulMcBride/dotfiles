@@ -20,10 +20,6 @@
     homebrew = {
       url = "github:zhaofengli-wip/nix-homebrew";
     };
-    nix-ld = {
-      url = "github:nix-community/nix-ld";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
