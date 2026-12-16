@@ -37,6 +37,7 @@ in {
     ollama
     opencode
     pi-coding-agent
+    quiver-launcher
     transmission_4-gtk
     rustup
     starship
