@@ -6,6 +6,7 @@
     ../nixos/audio.nix
     ../nixos/gaming.nix
     ../nixos/game-streaming.nix
+    ../development.nix
     ../nixos-packages.nix
     ../syncthing.nix
     ../fonts.nix

@@ -3,6 +3,7 @@
   imports = [
     ../nix-core.nix
     ../nix-darwin.nix
+    ../development.nix
     ../apps.nix
     ../host-users.nix
     ../nix-homebrew.nix

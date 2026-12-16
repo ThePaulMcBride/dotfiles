@@ -4,35 +4,20 @@
   config = {
     environment.systemPackages = with pkgs; [
       alacritty
-      bat
       capnproto
       delta
       difftastic
-      eza
       fd
       fnm
-      fzf
-      git
-      go
-      helix
       imagemagick
-      jujutsu
       kondo
       lazydocker
-      lazygit
-      neovim
       nixfmt
-
       protobuf
       ripgrep
-      rustup
-      starship
       stripe-cli
       tree-sitter
       tuicr
-      yazi
-      zellij
-      zoxide
       zsh
       zsh-completions
     ];
