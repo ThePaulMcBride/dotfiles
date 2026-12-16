@@ -1,4 +1,4 @@
-{ config, user, ... }:
+{ dotfiles, user, ... }:
 {
   imports = [
     ./profile.nix
@@ -17,7 +17,6 @@
   };
 
   home.file = {
-    ".config/ghostty".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dotfiles/ghostty";
+    ".config/ghostty".source = dotfiles.repoLink "ghostty";
   };
 }

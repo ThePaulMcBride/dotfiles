@@ -1,12 +1,20 @@
 { config, user, ... }:
 let
-  dotfilesDir = ../../dotfiles;
-  repoDotfilesDir = "${config.home.homeDirectory}/dotfiles/dotfiles";
+  root = ../../dotfiles;
+  checkout = "${config.home.homeDirectory}/dotfiles/dotfiles";
 
-  sourceFile = rel: dotfilesDir + "/${rel}";
-  repoLink = rel: config.lib.file.mkOutOfStoreSymlink "${repoDotfilesDir}/${rel}";
+  sourceFile = rel:
+    let path = root + "/${rel}";
+    in if builtins.pathExists path then path
+       else throw "Missing dotfile source: dotfiles/${rel}";
+
+  # Check the flake snapshot even when linking to the editable checkout.
+  repoLink = rel:
+    builtins.seq (sourceFile rel) (config.lib.file.mkOutOfStoreSymlink "${checkout}/${rel}");
 in
 {
+  _module.args.dotfiles = { inherit sourceFile repoLink; };
+
   home.username = user.name;
   home.stateVersion = "24.05";
 
@@ -18,7 +26,6 @@ in
     ".config/alacritty".source = sourceFile "alacritty";
     ".config/git".source = sourceFile "git";
     ".config/jj".source = repoLink "jj";
-    ".config/nix-darwin".source = repoLink "nix-darwin";
     ".config/nvim".source = repoLink "nvim";
     ".config/starship.toml".source = sourceFile "starship/starship.toml";
     ".config/zellij".source = sourceFile "zellij";

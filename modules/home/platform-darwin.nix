@@ -1,4 +1,4 @@
-{ config, pkgs, user, ... }:
+{ dotfiles, pkgs, user, ... }:
 {
   imports = [
     ./profile.nix
@@ -11,8 +11,7 @@
   ];
 
   home.file = {
-    ".config/ghostty/config".source = ../../dotfiles/ghostty/config;
-    ".config/ghostty/themes".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dotfiles/ghostty/themes";
+    ".config/ghostty/config".source = dotfiles.sourceFile "ghostty/config";
+    ".config/ghostty/themes".source = dotfiles.repoLink "ghostty/themes";
   };
 }
