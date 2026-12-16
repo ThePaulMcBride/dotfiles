@@ -35,7 +35,5 @@
         Policy = { AutoEnable = "true"; };
       };
     };
-    steam-hardware.enable = true;
-    uinput.enable = true;
   };
 }

@@ -47,7 +47,7 @@
   users.users.${user.name} = {
     isNormalUser = true;
     description = user.fullName;
-    extraGroups = [ "networkmanager" "wheel" "input" "uinput" ];
+    extraGroups = [ "networkmanager" "wheel" ];
   };
 
   # This value determines the NixOS release from which the default
