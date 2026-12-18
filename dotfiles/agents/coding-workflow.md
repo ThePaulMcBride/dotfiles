@@ -2,7 +2,10 @@
 
 ## Default Behavior
 
-- Treat an implementation request as authorization to complete the work end to end.
+- For implementation in a Git repository, first read `~/.agents/skills/stacked-prs/SKILL.md`. Use it by default, even for one PR.
+- Work continuously on only the current PR. After verification, get a read-only subagent review, then open tuicr and stop.
+- Wait for explicit approval of this diff before committing, publishing a draft, or starting the next PR.
+- This review checkpoint overrides the continuous-work and decision rules below. Implementation alone does not authorize Git writes for publication.
 - Use this loop: understand, inspect, act, inspect the result, adjust, and act again.
 - Continue until the requested outcome is complete and verified.
 - Do not stop after analysis, a plan, partial implementation, or the first failed attempt.

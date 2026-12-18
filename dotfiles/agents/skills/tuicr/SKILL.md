@@ -9,7 +9,7 @@ Adapted from the official `agavra/tuicr` skill for this Zellij-based setup.
 
 Use the TUI for the human review. Use `tuicr review` to discover sessions and process comments.
 
-Do not start a review automatically after coding. Use this skill only when the user requests a tuicr review or asks about an existing session.
+The `stacked-prs` checkpoint requests a user-led review automatically after the separate subagent review. Otherwise, wait for a user request.
 
 ## Select the Workflow
 
