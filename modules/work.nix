@@ -1,10 +1,10 @@
-{ pkgs, user, ... }:
+{ pkgs, ... }:
 {
-
   environment.systemPackages = with pkgs; [
     capnproto
     claude-code
-    helmfile
+    (helmfile.override { pluginsDir = kubernetes-helmPlugins.helm-diff; })
+    (writeShellScriptBin "kd" (builtins.readFile ../scripts/kd.sh))
     kubectl
     kubectx
     (writeShellScriptBin "standup" (builtins.readFile ../scripts/standup.sh))
@@ -47,11 +47,4 @@
       "linear"
     ];
   };
-
-  system.activationScripts.helmDiff.text = ''
-    if [ -x /opt/homebrew/bin/helm ] && ! sudo -u ${user.name} /opt/homebrew/bin/helm plugin list | ${pkgs.gnugrep}/bin/grep -q '^diff[[:space:]]'; then
-      sudo -u ${user.name} /opt/homebrew/bin/helm plugin install --verify=false https://github.com/databus23/helm-diff
-    fi
-  '';
-
 }
