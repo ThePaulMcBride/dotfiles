@@ -6,7 +6,11 @@ let
 in {
   environment.systemPackages = with pkgs; [
     adwsteamgtk
-    azahar
+    # Backport the rendering fix until nixpkgs moves past 2127.1.
+    (azahar.overrideAttrs (old: lib.optionalAttrs (old.version == "2127.1") {
+      version = "2127.1.1";
+      src = old.src.override { hash = "sha256-2oxicrbaGOvJ7nANP8E0dn36iBvufzPByhxL8yKRgvg="; };
+    }))
     cemu
     eden-emulator
     lichii
