@@ -62,10 +62,10 @@ in
   };
   openrig = binaryApp rec {
     pname = "openrig";
-    version = "0.30.0";
+    version = "0.34.0";
     title = "OpenRig";
     url = "https://github.com/Siryu6/OpenRig/releases/download/v${version}/openrig-${version}-linux-x86_64.tar.gz";
-    hash = "sha256-YpP+cRJw7j5ynf8S4lYkfb2U8iNKTNE4yc8aju6Tz7o=";
+    hash = "sha256-y0ioKyUmz1TBfAFUC/K54ezEmTIzJH4ZChFQu5aLA3w=";
     binary = "pedalboard";
     # Request a JACK buffer for OpenRig without forcing the system clock.
     wrapperArgs = [ "--set-default" "PIPEWIRE_LATENCY" "256/48000" ];
@@ -75,12 +75,12 @@ in
       install -Dm644 LICENSE "$out/share/licenses/openrig/LICENSE"
     '';
   };
-  tone3000 = binaryApp {
+  tone3000 = binaryApp rec {
     pname = "tone3000";
-    version = "0.0.12";
+    version = "0.0.14";
     title = "TONE3000";
-    url = "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-linux-x64.tar.gz";
-    hash = "sha256-xF6l1k5u75kbFPGIOkJJ7RqIMlPbGp2fBgXgVAq6X8c=";
+    url = "https://github.com/tone-3000/tone3000-plugin/releases/download/v${version}/TONE3000-v${version}-linux-x64.tar.gz";
+    hash = "sha256-pJjGmfWtSVdMnt02VPkVQ9NzXN7kD/sFsgGwCrsK364=";
     binary = "TONE3000";
     extra = [ (lib.getLib pkgs.curl) ];
     icon = "tone3000";
