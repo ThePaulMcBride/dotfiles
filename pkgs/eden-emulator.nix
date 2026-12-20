@@ -1,11 +1,11 @@
 { stdenvNoCC, fetchurl }:
 let
   pname = "eden-emulator";
-  version = "nightly-2026-11-24-b5d668560b";
+  version = "nightly-2026-12-19-8aeb5cdd3d";
 
   appImageUrl =
-    "https://nightly.eden-emu.dev/v1795491592.b5d668560b/Eden-Linux-b5d668560b-amd64-clang-pgo.AppImage";
-  appImageHash = "sha256-yDDGwrIguMMBjYaZ+aP3PlS8muXnd8UYhR+QzK7FciI=";
+    "https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Linux-8aeb5cdd3d-amd64-clang-pgo.AppImage";
+  appImageHash = "sha256-SwHqSOa7NqK/q9kPZCKvIK7C9usSSjhboCigoQ/Iv5k=";
 
   iconUrl = "https://eden-emu.dev/assets/logos/logo.png";
   iconHash = "sha256-Z+QpF1AX5UZKqPuBM4U1nzAbrAhr1IBhy4RApW/kLOc=";
