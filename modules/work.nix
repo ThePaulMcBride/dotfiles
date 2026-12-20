@@ -1,13 +1,23 @@
 { config, pkgs, ... }:
-{
+let
+  helmfileWithDiff = pkgs.helmfile.override { pluginsDir = pkgs.kubernetes-helmPlugins.helm-diff; };
+in {
   environment.systemPackages = with pkgs; [
     capnproto
     claude-code
-    (helmfile.override { pluginsDir = kubernetes-helmPlugins.helm-diff; })
-    (writeShellScriptBin "kd" (builtins.readFile ../scripts/kd.sh))
+    helmfileWithDiff
+    (writeShellApplication {
+      name = "kd";
+      runtimeInputs = [ coreutils git helmfileWithDiff ];
+      text = builtins.readFile ../scripts/kd.sh;
+    })
     kubectl
     kubectx
-    (writeShellScriptBin "standup" (builtins.readFile ../scripts/standup.sh))
+    (writeShellApplication {
+      name = "standup";
+      runtimeInputs = [ coreutils gnugrep ];
+      text = builtins.readFile ../scripts/standup.sh;
+    })
   ];
 
   environment.variables = {

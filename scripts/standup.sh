@@ -18,11 +18,10 @@ for arg in "$@"; do
   esac
 done
 
-shuf=$(command -v gshuf || command -v shuf)
 mapfile -t names < <(
   printf '%s\n' "${JOURNEYS[@]}" |
     grep -vxFf <(printf '%s\n' "${remove[@]:-}") |
-    "$shuf"
+    shuf
 )
 
 if $interactive; then

@@ -1,8 +1,5 @@
-{ pkgs, user, ... }:
-let
-  nvd-gen-diff = pkgs.writeShellScriptBin "nvd-gen-diff"
-    (builtins.readFile ../scripts/nvd-gen-diff.sh);
-in {
+{ config, pkgs, user, ... }:
+{
   environment.systemPackages = with pkgs; [
     appimage-run
     brave
@@ -23,7 +20,11 @@ in {
     mise
     nodejs
     nvd
-    nvd-gen-diff
+    (writeShellApplication {
+      name = "nvd-gen-diff";
+      runtimeInputs = [ coreutils gnused nvd config.nix.package ];
+      text = builtins.readFile ../scripts/nvd-gen-diff.sh;
+    })
     obsidian
     ollama
     opencode

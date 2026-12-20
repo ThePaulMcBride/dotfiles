@@ -34,10 +34,4 @@ if [[ ! -e "$old_link" ]]; then
 fi
 
 old_path="$(readlink -f "$old_link")"
-current_path="/run/current-system"
-
-if command -v nvd >/dev/null 2>&1; then
-  exec nvd diff "$old_path" "$current_path"
-else
-  exec nix run nixpkgs#nvd -- diff "$old_path" "$current_path"
-fi
+exec nvd diff "$old_path" /run/current-system
