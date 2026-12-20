@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
 
   config = {
@@ -20,6 +20,12 @@
       tuicr
       zsh
       zsh-completions
+    ];
+
+    environment.systemPath = lib.mkAfter [
+      "/Applications/1Password.app/Contents/MacOS"
+      "/usr/local/opt/v8@3.15/bin"
+      "/usr/local/sbin"
     ];
 
     environment.variables.EDITOR = "nvim";

@@ -31,7 +31,6 @@ in
     ".config/zellij".source = sourceFile "zellij";
     ".zshenv".source = sourceFile "zsh/.zshenv";
     ".config/zsh/.zshrc".source = sourceFile "zsh/.zshrc";
-    ".config/zsh/path".source = sourceFile "zsh/path";
     ".config/helix".source = sourceFile "helix";
   };
 }

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     capnproto
@@ -9,6 +9,11 @@
     kubectx
     (writeShellScriptBin "standup" (builtins.readFile ../scripts/standup.sh))
   ];
+
+  environment.variables = {
+    USE_GKE_GCLOUD_AUTH_PLUGIN = "True";
+    CLOUDSDK_PYTHON = "${config.homebrew.prefix}/bin/python3.12";
+  };
 
   homebrew = {
     taps = [

@@ -1,12 +1,8 @@
-source $ZDOTDIR/path
+typeset -U path PATH
+path=("$CARGO_HOME/bin" "$HOME/bin" "${path[@]}")
 
 # Source secrets file if it exists (not tracked in git)
 [[ -f $ZDOTDIR/secrets ]] && source $ZDOTDIR/secrets
-
-if [[ -f "/opt/homebrew/bin/brew" ]] then
-  # If you're using macOS, you'll want this enabled
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
 
 # Set the directory we want to store zinit and plugins
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -100,11 +96,14 @@ alias vim='nvim'
 alias c="clear"
 alias cat="bat"
 alias k="kubectl"
-alias "darwin-switch"="sudo darwin-rebuild switch --flake ~/dotfiles#; exec zsh -l"
-alias "darwin-switch-home"="sudo darwin-rebuild switch --flake ~/dotfiles#carbon; exec zsh -l"
-alias "darwin-switch-work"="sudo darwin-rebuild switch --flake ~/dotfiles/#neon; exec zsh -l"
-alias nix-update="pushd ~/dotfiles; nix --extra-experimental-features 'flakes nix-command' flake update; popd"
-alias "nix-switch"="sudo nixos-rebuild switch --flake ~/dotfiles# --impure; exec zsh -l"
+if [[ $OSTYPE == darwin* ]]; then
+  alias darwin-switch='sudo darwin-rebuild switch --flake ~/dotfiles# && exec zsh -l'
+  alias darwin-switch-home='sudo darwin-rebuild switch --flake ~/dotfiles#carbon && exec zsh -l'
+  alias darwin-switch-work='sudo darwin-rebuild switch --flake ~/dotfiles#neon && exec zsh -l'
+else
+  alias nix-switch='sudo nixos-rebuild switch --flake ~/dotfiles# --impure && exec zsh -l'
+fi
+alias nix-update='nix flake update --flake ~/dotfiles'
 alias refresh="exec zsh -l"
 
 # Shell integrations
@@ -122,11 +121,9 @@ if [ -x "$(command -v mise)" ]; then
 fi
 
 
-if [ -x "$(command -v brew)" ]; then
-  # Load gcloud completions and path
-  test -f "$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc" && source "$_"
-  test -f "$(brew --prefix)/share/google-cloud-sdk/completion.zsh.inc" && source "$_"
-  
-  test -f "$(brew --prefix)/share/gcloud-cli/path.zsh.inc" && source "$_"
-  test -f "$(brew --prefix)/share/gcloud-cli/completion.zsh.inc" && source "$_"
+if [[ -n $HOMEBREW_PREFIX && -n $CLOUDSDK_PYTHON ]]; then
+  for script in "$HOMEBREW_PREFIX"/share/{google-cloud-sdk,gcloud-cli}/{path,completion}.zsh.inc(N); do
+    source "$script"
+  done
+  unset script
 fi
