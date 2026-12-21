@@ -9,6 +9,7 @@ These are the canonical, cross-agent skills for this dotfiles setup.
 
 Current skills:
 
+- `stacked-prs` — Default implementation workflow. Review each change before committing or publishing a draft.
 - `git-safety`
 - `tdd`
 - `dotfiles-change`
