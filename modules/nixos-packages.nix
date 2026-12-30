@@ -29,7 +29,7 @@
     ollama
     opencode
     pi-coding-agent
-    quiver-launcher
+    (callPackage ../pkgs/quiver-launcher.nix { })
     transmission_4-gtk
     # stremio-linux-shell
     talosctl
