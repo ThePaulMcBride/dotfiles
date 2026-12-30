@@ -1,4 +1,9 @@
-{ config, pkgs, user, ... }:
+{
+  config,
+  pkgs,
+  user,
+  ...
+}:
 {
   environment.systemPackages = with pkgs; [
     appimage-run
@@ -22,7 +27,12 @@
     nvd
     (writeShellApplication {
       name = "nvd-gen-diff";
-      runtimeInputs = [ coreutils gnused nvd config.nix.package ];
+      runtimeInputs = [
+        coreutils
+        gnused
+        nvd
+        config.nix.package
+      ];
       text = builtins.readFile ../scripts/nvd-gen-diff.sh;
     })
     obsidian

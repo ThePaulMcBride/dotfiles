@@ -1,49 +1,85 @@
 { pkgs }:
 let
   inherit (pkgs) lib;
-  audio = with pkgs; [ alsa-lib fontconfig freetype pipewire.jack stdenv.cc.cc.lib ];
-  graphics = with pkgs; [
-    libGL libx11 libxcb libxcursor libxext libxi libxinerama libxkbcommon
-    libxrandr libxrender libxscrnsaver wayland
+  audio = with pkgs; [
+    alsa-lib
+    fontconfig
+    freetype
+    pipewire.jack
+    stdenv.cc.cc.lib
   ];
-  binaryApp = {
-    pname, version, title, url, hash, binary, install, extra ? [],
-    sourceRoot ? null, icon, wmClass ? title, wrapperArgs ? [ ]
-  }: pkgs.stdenv.mkDerivation ({
-    inherit pname version;
-    src = pkgs.fetchurl { inherit url hash; };
-    nativeBuildInputs = with pkgs; [ autoPatchelfHook makeWrapper patchelf unzip ];
-    buildInputs = audio ++ graphics ++ extra;
-    dontBuild = true;
-    dontStrip = true;
-    installPhase = ''
-      runHook preInstall
-      mkdir -p "$out/bin" "$out/libexec" "$out/share/applications"
-      ${install}
-      iconPath="$out/share/icons/hicolor/512x512/apps/${pname}.png"
-      install -Dm644 "${icon}" "$iconPath"
-      makeWrapper "$out/libexec/${binary}" "$out/bin/${pname}" \
-        --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib ${lib.escapeShellArgs wrapperArgs}
-      cat > "$out/share/applications/${pname}.desktop" <<EOF
-      [Desktop Entry]
-      Type=Application
-      Name=${title}
-      Exec=$out/bin/${pname}
-      Icon=$iconPath
-      StartupWMClass=${wmClass}
-      Terminal=false
-      Categories=AudioVideo;Audio;
-      EOF
-      runHook postInstall
-    '';
-    # Upstream also loads optional libraries via dlopen (JACK, libcurl,
-    # and X11/Wayland). Give both standalone and plugin ELFs the same path.
-    appendRunpaths = [ (lib.makeLibraryPath (audio ++ graphics ++ extra)) ];
-    meta = {
-      mainProgram = pname;
-      platforms = [ "x86_64-linux" ];
-    };
-  } // lib.optionalAttrs (sourceRoot != null) { inherit sourceRoot; });
+  graphics = with pkgs; [
+    libGL
+    libx11
+    libxcb
+    libxcursor
+    libxext
+    libxi
+    libxinerama
+    libxkbcommon
+    libxrandr
+    libxrender
+    libxscrnsaver
+    wayland
+  ];
+  binaryApp =
+    {
+      pname,
+      version,
+      title,
+      url,
+      hash,
+      binary,
+      install,
+      extra ? [ ],
+      sourceRoot ? null,
+      icon,
+      wmClass ? title,
+      wrapperArgs ? [ ],
+    }:
+    pkgs.stdenv.mkDerivation (
+      {
+        inherit pname version;
+        src = pkgs.fetchurl { inherit url hash; };
+        nativeBuildInputs = with pkgs; [
+          autoPatchelfHook
+          makeWrapper
+          patchelf
+          unzip
+        ];
+        buildInputs = audio ++ graphics ++ extra;
+        dontBuild = true;
+        dontStrip = true;
+        installPhase = ''
+          runHook preInstall
+          mkdir -p "$out/bin" "$out/libexec" "$out/share/applications"
+          ${install}
+          iconPath="$out/share/icons/hicolor/512x512/apps/${pname}.png"
+          install -Dm644 "${icon}" "$iconPath"
+          makeWrapper "$out/libexec/${binary}" "$out/bin/${pname}" \
+            --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib ${lib.escapeShellArgs wrapperArgs}
+          cat > "$out/share/applications/${pname}.desktop" <<EOF
+          [Desktop Entry]
+          Type=Application
+          Name=${title}
+          Exec=$out/bin/${pname}
+          Icon=$iconPath
+          StartupWMClass=${wmClass}
+          Terminal=false
+          Categories=AudioVideo;Audio;
+          EOF
+          runHook postInstall
+        '';
+        # Upstream also loads optional libraries via dlopen (JACK, libcurl,
+        # and X11/Wayland). Give both standalone and plugin ELFs the same path.
+        appendRunpaths = [ (lib.makeLibraryPath (audio ++ graphics ++ extra)) ];
+        meta = {
+          mainProgram = pname;
+          platforms = [ "x86_64-linux" ];
+        };
+      }
+      // lib.optionalAttrs (sourceRoot != null) { inherit sourceRoot; }
+    );
 in
 {
   soundshed-guitar = binaryApp rec {
@@ -55,9 +91,16 @@ in
     binary = "soundshed-guitar/soundshed-guitar";
     sourceRoot = ".";
     icon = "soundshed-guitar.png";
-    extra = [ pkgs.gtk3 pkgs.webkitgtk_4_1 ];
+    extra = [
+      pkgs.gtk3
+      pkgs.webkitgtk_4_1
+    ];
     # JUCE embeds a GTK plug in an X11 window, including under XWayland.
-    wrapperArgs = [ "--set" "GDK_BACKEND" "x11" ];
+    wrapperArgs = [
+      "--set"
+      "GDK_BACKEND"
+      "x11"
+    ];
     install = ''
       ${pkgs.imagemagick}/bin/magick opt/Soundshed/soundshed-guitar/resources/ui/images/icon.png \
         -resize 512x512 -strip ${icon}
@@ -79,8 +122,15 @@ in
       hash = "sha256-sPmKVPPLu5CQ3iM6/tLUa0hSlGeQ8v9bO1KXh2TrsbY=";
     };
     # Request a JACK buffer for OpenRig without forcing the system clock.
-    wrapperArgs = [ "--set-default" "PIPEWIRE_LATENCY" "256/48000" ];
-    extra = [ pkgs.lilv pkgs.serd ];
+    wrapperArgs = [
+      "--set-default"
+      "PIPEWIRE_LATENCY"
+      "256/48000"
+    ];
+    extra = [
+      pkgs.lilv
+      pkgs.serd
+    ];
     install = ''
       install -m755 pedalboard "$out/libexec/pedalboard"
       install -Dm644 LICENSE "$out/share/licenses/openrig/LICENSE"
@@ -95,7 +145,11 @@ in
     binary = "TONE3000";
     extra = [ (lib.getLib pkgs.curl) ];
     icon = "tone3000.png";
-    wrapperArgs = [ "--set-default" "PIPEWIRE_LATENCY" "256/48000" ];
+    wrapperArgs = [
+      "--set-default"
+      "PIPEWIRE_LATENCY"
+      "256/48000"
+    ];
     install = ''
       install -m755 TONE3000 "$out/libexec/TONE3000"
       for format in vst3 lv2 clap; do
