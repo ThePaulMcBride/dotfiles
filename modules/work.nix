@@ -28,6 +28,10 @@ in {
   homebrew = {
     taps = [
       "hashicorp/tap"
+      {
+        name = "OneSignal/os_ci";
+        clone_target = "ssh://git@github.com/OneSignal/os_ci.git";
+      }
       "schpet/tap"
     ];
 
@@ -43,6 +47,10 @@ in {
       "libyaml"
       "linear"
       "nvm"
+      {
+        name = "OneSignal/os_ci/os_ci";
+        args = [ "HEAD" ];
+      }
       "opencode"
       "parallel"
       "pi-coding-agent"
