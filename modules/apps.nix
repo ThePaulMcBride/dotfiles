@@ -17,7 +17,6 @@
       ripgrep
       stripe-cli
       tree-sitter
-      tuicr
       zsh
       zsh-completions
     ];

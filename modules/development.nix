@@ -21,6 +21,7 @@
     })
     rustup
     starship
+    tuicr
     yazi
     zellij
     zoxide
