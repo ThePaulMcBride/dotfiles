@@ -8,7 +8,7 @@ let
   ];
   binaryApp = {
     pname, version, title, url, hash, binary, install, extra ? [],
-    sourceRoot ? null, icon ? "audio-card", wrapperArgs ? [ ]
+    sourceRoot ? null, icon, wmClass ? title, wrapperArgs ? [ ]
   }: pkgs.stdenv.mkDerivation ({
     inherit pname version;
     src = pkgs.fetchurl { inherit url hash; };
@@ -20,6 +20,8 @@ let
       runHook preInstall
       mkdir -p "$out/bin" "$out/libexec" "$out/share/applications"
       ${install}
+      iconPath="$out/share/icons/hicolor/512x512/apps/${pname}.png"
+      install -Dm644 "${icon}" "$iconPath"
       makeWrapper "$out/libexec/${binary}" "$out/bin/${pname}" \
         --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib ${lib.escapeShellArgs wrapperArgs}
       cat > "$out/share/applications/${pname}.desktop" <<EOF
@@ -27,7 +29,8 @@ let
       Type=Application
       Name=${title}
       Exec=$out/bin/${pname}
-      Icon=${icon}
+      Icon=$iconPath
+      StartupWMClass=${wmClass}
       Terminal=false
       Categories=AudioVideo;Audio;
       EOF
@@ -43,7 +46,7 @@ let
   } // lib.optionalAttrs (sourceRoot != null) { inherit sourceRoot; });
 in
 {
-  soundshed-guitar = binaryApp {
+  soundshed-guitar = binaryApp rec {
     pname = "soundshed-guitar";
     version = "1.7.3";
     title = "Soundshed Guitar";
@@ -51,10 +54,13 @@ in
     hash = "sha256-crzzzsjM795UzAORxZhjFetCPIctr8oqFMEfbngvZNc=";
     binary = "soundshed-guitar/soundshed-guitar";
     sourceRoot = ".";
+    icon = "soundshed-guitar.png";
     extra = [ pkgs.gtk3 pkgs.webkitgtk_4_1 ];
     # JUCE embeds a GTK plug in an X11 window, including under XWayland.
     wrapperArgs = [ "--set" "GDK_BACKEND" "x11" ];
     install = ''
+      ${pkgs.imagemagick}/bin/magick opt/Soundshed/soundshed-guitar/resources/ui/images/icon.png \
+        -resize 512x512 -strip ${icon}
       cp -r opt/Soundshed/soundshed-guitar "$out/libexec/"
       chmod +x "$out/libexec/soundshed-guitar/soundshed-guitar"
       cp -r usr/lib "$out/lib"
@@ -67,6 +73,11 @@ in
     url = "https://github.com/Siryu6/OpenRig/releases/download/v${version}/openrig-${version}-linux-x86_64.tar.gz";
     hash = "sha256-y0ioKyUmz1TBfAFUC/K54ezEmTIzJH4ZChFQu5aLA3w=";
     binary = "pedalboard";
+    wmClass = "pedalboard";
+    icon = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/Siryu6/OpenRig/v${version}/brand/png/icon-dark-512.png";
+      hash = "sha256-sPmKVPPLu5CQ3iM6/tLUa0hSlGeQ8v9bO1KXh2TrsbY=";
+    };
     # Request a JACK buffer for OpenRig without forcing the system clock.
     wrapperArgs = [ "--set-default" "PIPEWIRE_LATENCY" "256/48000" ];
     extra = [ pkgs.lilv pkgs.serd ];
@@ -83,7 +94,7 @@ in
     hash = "sha256-pJjGmfWtSVdMnt02VPkVQ9NzXN7kD/sFsgGwCrsK364=";
     binary = "TONE3000";
     extra = [ (lib.getLib pkgs.curl) ];
-    icon = "tone3000";
+    icon = "tone3000.png";
     wrapperArgs = [ "--set-default" "PIPEWIRE_LATENCY" "256/48000" ];
     install = ''
       install -m755 TONE3000 "$out/libexec/TONE3000"
@@ -91,7 +102,6 @@ in
         mkdir -p "$out/lib/$format"
         cp -r TONE3000.$format "$out/lib/$format/"
       done
-      install -Dm644 tone3000.png "$out/share/icons/hicolor/512x512/apps/tone3000.png"
       mkdir -p "$out/share/tone3000"
       cp -r factory-presets "$out/share/tone3000/"
     '';
