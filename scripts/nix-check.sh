@@ -28,4 +28,5 @@ git ls-files -z -- '*.sh' |
   done
 bash tests/agent-review.sh
 bash tests/nix-host.sh
+bash tests/stacked-prs.sh
 nix flake check --all-systems --no-build --no-update-lock-file
