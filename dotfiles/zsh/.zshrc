@@ -104,6 +104,7 @@ else
   alias nix-switch='sudo nixos-rebuild switch --flake ~/dotfiles# --impure && exec zsh -l'
 fi
 alias nix-update='nix flake update --flake ~/dotfiles'
+function nix-check() { (cd ~/dotfiles && nix run --no-update-lock-file .#nix-check -- "$@") }
 alias refresh="exec zsh -l"
 
 # Shell integrations

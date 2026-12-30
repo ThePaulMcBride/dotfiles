@@ -74,7 +74,20 @@ darwin-switch-home   # Rebuild with carbon config
 darwin-switch-work   # Rebuild with neon config
 nix-switch           # Rebuild NixOS config
 nix-update           # Update flake inputs
+nix-check            # Lint and evaluate all hosts without building them
 ```
+
+## Validation
+
+From the repository root, run `nix run --no-update-lock-file .#nix-check` or use the `nix-check` shell command.
+Stage new files first so Git and Nix can see them.
+
+The command checks formatting on Nix files changed since the branch split from `main`.
+For a stacked PR, pass the parent branch: `nix-check work/first-change`.
+Statix, deadnix and ShellCheck check the repository. Deadnix skips the generated hardware configuration.
+The final step evaluates all three hosts without activating them.
+
+GitHub Actions runs the same checks on pull requests and pushes to `main`.
 
 ## Structure
 

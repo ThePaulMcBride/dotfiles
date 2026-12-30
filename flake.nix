@@ -26,17 +26,16 @@
     inputs@{
       self,
       nixpkgs,
-      catppuccin,
       darwin,
-      home-manager,
-      homebrew,
       ...
     }:
     let
-      mkUser = homeRoot:
+      mkUser =
+        homeRoot:
         let
           name = "paul";
-        in {
+        in
+        {
           inherit name;
           fullName = "Paul McBride";
           email = "hello@paulmcbride.com";
@@ -44,7 +43,28 @@
         };
     in
     {
-      packages.x86_64-linux.lichii = nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/lichii.nix { };
+      packages = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          nix-check = pkgs.writeShellApplication {
+            name = "nix-check";
+            runtimeInputs = with pkgs; [
+              git
+              nixfmt
+              statix
+              deadnix
+              shellcheck
+            ];
+            text = builtins.readFile ./scripts/nix-check.sh;
+          };
+        }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          lichii = pkgs.callPackage ./pkgs/lichii.nix { };
+        }
+      );
 
       nixosConfigurations = {
         "argon" = nixpkgs.lib.nixosSystem {

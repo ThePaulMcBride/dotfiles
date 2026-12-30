@@ -1,0 +1,2 @@
+# Nix modules commonly group related options with dotted paths and accept { ... }.
+disabled = ["repeated_keys", "empty_pattern"]
