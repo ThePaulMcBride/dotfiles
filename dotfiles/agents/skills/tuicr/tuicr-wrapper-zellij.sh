@@ -64,4 +64,8 @@ tab_id=$(zellij action new-tab \
   --name "$tab_name" \
   -- tuicr "$@")
 
-printf 'tuicr: opened Zellij tab %s (%s) for %s\n' "$tab_id" "$tab_name" "$target"
+if [[ ${TUICR_TAB_ID_ONLY:-} == 1 ]]; then
+  printf '%s\n' "$tab_id"
+else
+  printf 'tuicr: opened Zellij tab %s (%s) for %s\n' "$tab_id" "$tab_name" "$target"
+fi

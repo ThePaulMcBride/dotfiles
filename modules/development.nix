@@ -7,6 +7,7 @@
     git
     go
     helix
+    jq
     jujutsu
     lazygit
     neovim

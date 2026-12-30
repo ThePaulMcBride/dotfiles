@@ -54,6 +54,7 @@
             runtimeInputs = with pkgs; [
               bash
               git
+              jq
               nixfmt
               statix
               deadnix

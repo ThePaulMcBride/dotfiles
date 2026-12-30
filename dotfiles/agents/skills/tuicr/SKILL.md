@@ -28,6 +28,25 @@ For an agent review written into tuicr:
 
 If the request does not identify the workflow, use the user-led workflow and do not add agent comments.
 
+## Git working-tree reviews in Zellij
+
+For the `stacked-prs` checkpoint, use the helper from this skill directory. Run it from the repository or append the checkout path.
+
+```bash
+review=~/.agents/skills/tuicr/agent-review.sh
+"$review" open
+"$review" status
+"$review" comments
+"$review" close "$tab" "$pane"
+```
+
+1. Include new task files with `git add -N` before opening. `open` waits for a matching live session. Record its `tab`, `pane` and `slug` values.
+2. Compare the file count with the expected diff. The helper checks the live TUI because saved counts can be stale. Counts alone do not prove the content matches. If verification fails, inspect the pane and session manually. Do not open duplicate tabs.
+3. Wait for the user, then read `comments` before changing HEAD. Comments remain available if the user quit the TUI.
+4. After processing feedback, close the exact review pane before committing or reopening a revised patch. Skip this if the user already closed it. Never close unrelated panes. A closed tab does not imply approval.
+
+For other scopes, use the manual steps below.
+
 ## Find a Session
 
 Determine the repository from the request, current directory, and recent file operations. Ask only when multiple plausible repositories remain.
