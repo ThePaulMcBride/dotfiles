@@ -23,4 +23,5 @@ git ls-files -z -- '*.sh' |
       shellcheck -- "$file"
     fi
   done
+bash tests/nix-host.sh
 nix flake check --all-systems --no-build --no-update-lock-file

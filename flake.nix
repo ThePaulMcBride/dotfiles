@@ -52,6 +52,7 @@
           nix-check = pkgs.writeShellApplication {
             name = "nix-check";
             runtimeInputs = with pkgs; [
+              bash
               git
               nixfmt
               statix

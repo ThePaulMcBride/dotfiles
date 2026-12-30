@@ -66,24 +66,33 @@ sudo nixos-rebuild switch --flake ~/dotfiles#argon
 
 ## Day-to-Day Usage
 
-After the initial setup, shell aliases are available:
+Run `dots --help` to list commands. The CLI works from any directory.
 
 ```sh
-darwin-switch        # Rebuild macOS config (auto-detects hostname)
-darwin-switch-home   # Rebuild with carbon config
-darwin-switch-work   # Rebuild with neon config
-nix-switch           # Rebuild NixOS config
-nix-update           # Update flake inputs
-nix-check            # Lint and evaluate all hosts without building them
+dots check       # Lint and evaluate all hosts without building them
+dots doctor      # Check tools, the Nix store and configuration
+dots update      # Update flake inputs and validate
+dots build       # Build this host without activating it
+dots diff        # Compare the build with the active system
+dots switch      # Validate, rebuild and activate this host
+dots rollback    # Activate the previous generation without checking the flake
 ```
+
+The commands use `~/dotfiles`. On macOS they detect the local hostname. On Linux they use the short hostname.
+To override detection, pass a host to `switch`, `build`, `diff` or `doctor`. For example, run `dots build neon`.
+The `darwin-switch`, `darwin-switch-home` (carbon) and `darwin-switch-work` (neon) shortcuts still work.
+
+To update one input, run `dots update nixpkgs`. If validation fails, the lock file remains available for inspection.
+Rollback activates the previous generation without changing your checkout. It does not restore earlier Homebrew versions.
+On macOS, activation can upgrade packages and remove apps and their data under the previous generation’s Homebrew cleanup settings.
 
 ## Validation
 
-From the repository root, run `nix run --no-update-lock-file .#nix-check` or use the `nix-check` shell command.
+From the repository root, run `nix run --no-update-lock-file .#nix-check` or use `dots check`.
 Stage new files first so Git and Nix can see them.
 
 The command checks formatting on Nix files changed since the branch split from `main`.
-For a stacked PR, pass the parent branch: `nix-check work/first-change`.
+For a stacked PR, pass the parent branch: `dots check work/first-change`.
 Statix, deadnix and ShellCheck check the repository. Deadnix skips the generated hardware configuration.
 The final step evaluates all three hosts without activating them.
 

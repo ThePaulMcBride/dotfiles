@@ -96,15 +96,21 @@ alias vim='nvim'
 alias c="clear"
 alias cat="bat"
 alias k="kubectl"
+# Reload the interactive shell only after successful activation.
+function dots() {
+  command dots "$@" || return $?
+  case $1 in
+    switch|rollback) exec zsh -l ;;
+  esac
+}
+alias nix-switch='dots switch'
+alias nix-update='dots update'
+alias nix-check='dots check'
 if [[ $OSTYPE == darwin* ]]; then
-  alias darwin-switch='sudo darwin-rebuild switch --flake ~/dotfiles# && exec zsh -l'
-  alias darwin-switch-home='sudo darwin-rebuild switch --flake ~/dotfiles#carbon && exec zsh -l'
-  alias darwin-switch-work='sudo darwin-rebuild switch --flake ~/dotfiles#neon && exec zsh -l'
-else
-  alias nix-switch='sudo nixos-rebuild switch --flake ~/dotfiles# --impure && exec zsh -l'
+  alias darwin-switch='dots switch'
+  alias darwin-switch-home='dots switch carbon'
+  alias darwin-switch-work='dots switch neon'
 fi
-alias nix-update='nix flake update --flake ~/dotfiles'
-function nix-check() { (cd ~/dotfiles && nix run --no-update-lock-file .#nix-check -- "$@") }
 alias refresh="exec zsh -l"
 
 # Shell integrations

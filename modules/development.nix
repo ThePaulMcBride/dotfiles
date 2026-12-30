@@ -10,6 +10,14 @@
     jujutsu
     lazygit
     neovim
+    (writeShellApplication {
+      name = "dots";
+      runtimeInputs = [
+        git
+        nvd
+      ];
+      text = builtins.readFile ../scripts/nix-host.sh;
+    })
     rustup
     starship
     yazi
