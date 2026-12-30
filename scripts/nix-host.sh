@@ -9,7 +9,7 @@ case ${1:-} in
     cat <<'HELP'
 Usage: dots <command> [arguments]
 
-  dots check [base]       Lint and evaluate all hosts (default base: main)
+  dots check [base]       Lint and evaluate all hosts (default base: origin/main)
   dots doctor [host]      Check tools, the Nix store and configuration
   dots update [inputs...] Update flake inputs, then validate
   dots build [host]       Build without activating

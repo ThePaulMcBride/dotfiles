@@ -5,7 +5,10 @@ root=$(git rev-parse --show-toplevel)
 cd "$root"
 
 # Enforce formatting as files change, without reformatting unrelated packages.
-base=${1:-main}
+base=${1:-origin/main}
+if [[ -z ${1:-} ]] && ! git show-ref --verify --quiet refs/remotes/origin/main; then
+  base=main
+fi
 if [[ $base == 0000000000000000000000000000000000000000 ]]; then
   base=HEAD
 fi

@@ -91,7 +91,8 @@ On macOS, activation can upgrade packages and remove apps and their data under t
 From the repository root, run `nix run --no-update-lock-file .#nix-check` or use `dots check`.
 Stage new files first so Git and Nix can see them.
 
-The command checks formatting on Nix files changed since the branch split from `main`.
+The command checks Nix files changed since the branch split from `origin/main`, including unpushed commits.
+If `origin/main` is unavailable, it uses local `main`.
 For a stacked PR, pass the parent branch: `dots check work/first-change`.
 Statix, deadnix and ShellCheck check the repository. Deadnix skips the generated hardware configuration.
 The final step evaluates all three hosts without activating them.
