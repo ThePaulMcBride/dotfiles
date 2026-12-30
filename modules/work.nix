@@ -1,21 +1,29 @@
 { config, pkgs, ... }:
 let
   helmfileWithDiff = pkgs.helmfile.override { pluginsDir = pkgs.kubernetes-helmPlugins.helm-diff; };
-in {
+in
+{
   environment.systemPackages = with pkgs; [
     capnproto
     claude-code
     helmfileWithDiff
     (writeShellApplication {
       name = "kd";
-      runtimeInputs = [ coreutils git helmfileWithDiff ];
+      runtimeInputs = [
+        coreutils
+        git
+        helmfileWithDiff
+      ];
       text = builtins.readFile ../scripts/kd.sh;
     })
     kubectl
     kubectx
     (writeShellApplication {
       name = "standup";
-      runtimeInputs = [ coreutils gnugrep ];
+      runtimeInputs = [
+        coreutils
+        gnugrep
+      ];
       text = builtins.readFile ../scripts/standup.sh;
     })
   ];
@@ -45,7 +53,7 @@ in {
       "libpq"
       "libsodium"
       "libyaml"
-      "linear"
+      "schpet/tap/linear"
       "nvm"
       {
         name = "OneSignal/os_ci/os_ci";
