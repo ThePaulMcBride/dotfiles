@@ -47,10 +47,18 @@ in
     ${config.systemd.package}/bin/systemctl --no-block try-restart openrgb.service
   '';
 
-  # The fans and shroud share header 1. The front fans use all 12 positions.
-  systemd.services.openrgb.serviceConfig.ExecStart = lib.mkForce (
-    "${lib.getExe cfg.package} --server --server-port ${toString cfg.server.port} --server-host ${cfg.server.host}"
-    + " ${header 2 0} ${header 3 0} ${header 1 (builtins.length gradient)}"
-    + " --mode Direct --color ${lib.concatStringsSep "," gradient}"
-  );
+  # The SDK starts listening before it detects the board. Use the local server
+  # without starting a second hardware scan, including after a resume restart.
+  systemd.services.openrgb.postStart = ''
+    for attempt in {1..10}; do
+      sleep 1
+      if ${lib.getExe cfg.package} --nodetect --list-devices | grep -Fq '${board}'; then
+        ${lib.getExe cfg.package} --nodetect \
+          ${header 2 0} ${header 3 0} ${header 1 (builtins.length gradient)} \
+          --mode Direct --color ${lib.concatStringsSep "," gradient}
+        exit 0
+      fi
+    done
+    echo 'OpenRGB did not detect ${board}; skipping case lighting' >&2
+  '';
 }
