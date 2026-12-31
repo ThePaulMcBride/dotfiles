@@ -42,6 +42,11 @@ in
     motherboard = "amd";
   };
 
+  # The RGB controller loses its colours during sleep, but the server stays running.
+  powerManagement.resumeCommands = ''
+    ${config.systemd.package}/bin/systemctl --no-block try-restart openrgb.service
+  '';
+
   # The fans and shroud share header 1. The front fans use all 12 positions.
   systemd.services.openrgb.serviceConfig.ExecStart = lib.mkForce (
     "${lib.getExe cfg.package} --server --server-port ${toString cfg.server.port} --server-host ${cfg.server.host}"
