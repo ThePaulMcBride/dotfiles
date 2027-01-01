@@ -8,7 +8,10 @@
     ../../modules/host-profiles/nixos-desktop.nix
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   programs.nix-ld.enable = true;
   home-manager.users.${user.name}.imports = [ ../../modules/home/guitar-amps.nix ];
 
@@ -16,6 +19,10 @@
 
   networking.hostName = "argon"; # Define your hostname.
   networking.interfaces.eno1.wakeOnLan.enable = true;
+
+  # Work around MT7925 lockups: https://github.com/CachyOS/distribution/issues/685
+  boot.extraModprobeConfig = "options mt7925e disable_aspm=1";
+
   # Enables wireless support via wpa_supplicant.
   # networking.wireless.enable = true;
 
@@ -47,7 +54,10 @@
   users.users.${user.name} = {
     isNormalUser = true;
     description = user.fullName;
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
   # This value determines the NixOS release from which the default
