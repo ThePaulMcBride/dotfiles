@@ -12,5 +12,6 @@
     ../fonts.nix
   ];
 
+  home-manager.backupFileExtension = "bak";
   home-manager.users.${user.name}.imports = [ ../home/platform-darwin.nix ];
 }
