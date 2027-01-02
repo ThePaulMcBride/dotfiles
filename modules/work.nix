@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   helmfileWithDiff = pkgs.helmfile.override { pluginsDir = pkgs.kubernetes-helmPlugins.helm-diff; };
 in
@@ -32,6 +37,8 @@ in
     USE_GKE_GCLOUD_AUTH_PLUGIN = "True";
     CLOUDSDK_PYTHON = "${config.homebrew.prefix}/bin/python3.12";
   };
+
+  system.defaults.dock.persistent-apps = lib.mkAfter [ "/Applications/Linear.app" ];
 
   homebrew = {
     taps = [
