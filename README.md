@@ -82,9 +82,17 @@ The commands use `~/dotfiles`. On macOS they detect the local hostname. On Linux
 To override detection, pass a host to `switch`, `build`, `diff` or `doctor`. For example, run `dots build neon`.
 The `darwin-switch`, `darwin-switch-home` (carbon) and `darwin-switch-work` (neon) shortcuts still work.
 
+`dots build`, `dots diff`, and `dots switch` use the inputs in `flake.lock` without updating the lock file.
 To update one input, run `dots update nixpkgs`. If validation fails, the lock file remains available for inspection.
+
+`dots switch` checks that Nix has `nix-command` and `flakes` enabled and that the Nix store responds.
+On macOS, it checks the selected Xcode tools and the macOS SDK. It also rejects a file or symlink at `~/.config/ghostty`.
+Home Manager manages the entries inside that directory.
+If this path is a file or symlink, move it aside without changing any symlink target.
+
+On macOS, `dots switch` still runs Homebrew in the same command. The Brewfile lists packages, but `flake.lock` does not pin their versions.
+Activation can upgrade Homebrew packages and remove apps and their data under the Homebrew cleanup settings.
 Rollback activates the previous generation without changing your checkout. It does not restore earlier Homebrew versions.
-On macOS, activation can upgrade packages and remove apps and their data under the previous generation’s Homebrew cleanup settings.
 
 ## Validation
 

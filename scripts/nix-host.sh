@@ -69,15 +69,33 @@ if [[ -z $host ]]; then
   fi
 fi
 
-flags=()
+flags=(--no-update-lock-file)
 case $os:$host in
   Darwin:carbon|Darwin:neon) target=".#darwinConfigurations.$host.system" ;;
   Linux:argon)
     target=".#nixosConfigurations.$host.config.system.build.toplevel"
-    flags=(--impure)
+    flags+=(--impure)
     ;;
   *) fail "Unknown host '$host' for $os. Specify a compatible host explicitly." ;;
 esac
+
+preflight() {
+  local features
+  command -v nix >/dev/null || fail 'Missing command: nix'
+  features=$(nix config show experimental-features) ||
+    fail 'Cannot read Nix configuration. Make sure that nix-command and flakes are enabled.'
+  [[ " $features " == *' nix-command '* && " $features " == *' flakes '* ]] ||
+    fail 'Enable nix-command and flakes in your Nix configuration.'
+  nix store info || fail 'Cannot contact the Nix store.'
+  if [[ $os == Darwin ]]; then
+    local ghostty="$HOME/.config/ghostty"
+    if [[ -L $ghostty || ( -e $ghostty && ! -d $ghostty ) ]]; then
+      fail 'Ghostty: Move ~/.config/ghostty aside before activation. Keep any symlink target unchanged.'
+    fi
+    (unset DEVELOPER_DIR; xcrun --sdk macosx clang --version >/dev/null) ||
+      fail 'Xcode tools are not ready. Resolve the Xcode error above before activation.'
+  fi
+}
 
 build() { nix build --no-link --print-out-paths "${flags[@]}" "$target"; }
 case $1 in
@@ -87,6 +105,7 @@ case $1 in
     nvd diff /run/current-system "$result"
     ;;
   switch)
+    preflight
     check
     sudo "$rebuild" switch --flake "$HOME/dotfiles#$host" "${flags[@]}"
     ;;
@@ -96,7 +115,7 @@ case $1 in
       command -v "$tool" || fail "Missing command: $tool"
     done
     [[ -e /run/current-system ]] || fail 'Missing active system at /run/current-system.'
-    nix store info
+    preflight
     check
     ;;
 esac
