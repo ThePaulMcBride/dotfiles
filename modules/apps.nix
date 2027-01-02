@@ -48,6 +48,7 @@
         "mise"
         "gh"
         "k9s"
+        "pi-coding-agent"
         "watch"
       ];
 
